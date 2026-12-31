@@ -323,6 +323,7 @@ export function createGiantTreeAndClearing(scene, textures, isMobile) {
         float rimGlow = pow(max(0.0, dot(-viewDir, toSun)), 2.5) * 0.45;
 
         vec3 col = tex.rgb * mix(0.54, 1.12, vShade);
+        if (uIsBlossom < 0.5) col *= vec3(0.42, 0.72, 0.45); // deep green leaves
         vec3 tint = mix(vec3(0.48, 0.52, 0.72), vec3(1.16, 0.84, 0.64), sunSide);
         col *= tint;
         col += (uIsBlossom > 0.5 ? vec3(1.0, 0.72, 0.78) : vec3(0.85, 0.62, 0.28)) * rimGlow * (0.5 + 0.5 * vShade);
