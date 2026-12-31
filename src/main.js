@@ -98,7 +98,7 @@ container.appendChild(renderer.domElement);
 // Scene & Camera
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#231d36');
-scene.fog = new THREE.FogExp2('#3b2a44', 0.0022);
+scene.fog = new THREE.FogExp2('#2c1e38', 0.0024);
 
 function computeFov(aspect) {
   if (aspect < 0.72) return 72; // Tall portrait phones see giant tree + all 6 birds gracefully
@@ -110,10 +110,10 @@ const initialAspect = window.innerWidth / window.innerHeight;
 const camera = new THREE.PerspectiveCamera(computeFov(initialAspect), initialAspect, 0.12, 1200);
 
 // Balanced Sunset-vs-Twilight Lighting
-const hemiLight = new THREE.HemisphereLight('#b98aa8', '#24381e', 0.62);
+const hemiLight = new THREE.HemisphereLight('#9a7290', '#1c2c18', 0.45);
 scene.add(hemiLight);
 
-const sunsetLight = new THREE.DirectionalLight('#ff8f52', 1.25);
+const sunsetLight = new THREE.DirectionalLight('#e8743c', 0.85);
 sunsetLight.position.copy(SUN_DIR).multiplyScalar(80);
 scene.add(sunsetLight);
 

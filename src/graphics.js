@@ -125,7 +125,7 @@ export function createGraphicsFX(scene, renderer, camera, textures, isMobile, op
   //    (trunk bark, letterbox metal, fruit, pond rocks).
   // ---------------------------------------------------------------
   RectAreaLightUniformsLib.init();
-  const softbox = new THREE.RectAreaLight('#ff9a5c', 1.35, 26, 15);
+  const softbox = new THREE.RectAreaLight('#e87a4a', 0.9, 26, 15);
   softbox.position.copy(SUN_DIR).multiplyScalar(34);
   softbox.position.y = 13;
   softbox.lookAt(0, 2, 4);
@@ -481,7 +481,7 @@ export function createGraphicsFX(scene, renderer, camera, textures, isMobile, op
   composer.addPass(new OutputPass());
   // Slight exposure compensation: the composer chain now applies ACES +
   // sRGB once at OutputPass (custom shaders previously bypassed it).
-  renderer.toneMappingExposure = 0.92;
+  renderer.toneMappingExposure = 0.84;
 
   return {
     composer,
