@@ -43,6 +43,8 @@ export function createGraphicsFX(scene, renderer, camera, textures, isMobile, op
   //    and thousands of casters would kill phone frame rate).
   // ---------------------------------------------------------------
   renderer.shadowMap.enabled = true;
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   if (sunsetLight) {
@@ -468,13 +470,13 @@ export function createGraphicsFX(scene, renderer, camera, textures, isMobile, op
   //    bloom — no glow wash over the garden.
   // ---------------------------------------------------------------
   const pixelRatio = Math.min(window.devicePixelRatio || 1, 2.0);
-  const composer = new EffectComposer(renderer);
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(window.innerWidth, window.innerHeight, { samples: 4, type: THREE.HalfFloatType }));
   composer.setPixelRatio(pixelRatio);
   composer.setSize(window.innerWidth, window.innerHeight);
   composer.addPass(new RenderPass(scene, camera));
   const bloomResolution = new THREE.Vector2(
-    Math.max(2, window.innerWidth),
-    Math.max(2, window.innerHeight)
+    Math.max(2, Math.floor(window.innerWidth / 2)),
+    Math.max(2, Math.floor(window.innerHeight / 2))
   );
   const bloomPass = new UnrealBloomPass(bloomResolution, 0.22, 0.45, 0.92);
   composer.addPass(bloomPass);

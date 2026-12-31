@@ -371,15 +371,15 @@ export function createSkyAndIntro(scene, glowTexture, isMobile) {
 
   // 4. Night Sky "HAPPY NEW YEAR 2027" Formed by Shooting Stars!
   const nyGroup = new THREE.Group();
-  const nyAnchor = new THREE.Vector3(0, 30, 60);
+  const nyAnchor = new THREE.Vector3(0, 25, 44);
   nyGroup.position.copy(nyAnchor);
   nyGroup.lookAt(0, 2.2, 0);
   group.add(nyGroup);
 
-  const nyHaloTex = createTextHaloTexture(['HAPPY NEW YEAR', '2027'], {
+  const nyHaloTex = createTextHaloTexture(['HAPPY NEW YEAR', 'SHUPTI', '2027'], {
     width: 1024,
-    height: 420,
-    fontSizes: [96, 178],
+    height: 560,
+    fontSizes: [88, 205, 150],
     color: '#fff8e8',
     glow: '#a7c6ff',
   });
@@ -391,16 +391,16 @@ export function createSkyAndIntro(scene, glowTexture, isMobile) {
     blending: THREE.AdditiveBlending,
     side: THREE.DoubleSide,
   });
-  const nyHaloMesh = new THREE.Mesh(new THREE.PlaneGeometry(29, 11.9), nyHaloMat);
+  const nyHaloMesh = new THREE.Mesh(new THREE.PlaneGeometry(33, 18), nyHaloMat);
   nyGroup.add(nyHaloMesh);
 
-  const nyPts = sampleTextPoints(['HAPPY NEW YEAR', '2027'], {
+  const nyPts = sampleTextPoints(['HAPPY NEW YEAR', 'SHUPTI', '2027'], {
     width: 1024,
-    height: 420,
-    fontSizes: [96, 178],
+    height: 560,
+    fontSizes: [88, 205, 150],
     step: isMobile ? 6 : 4,
-    scaleX: 29,
-    scaleY: 11.9,
+    scaleX: 33,
+    scaleY: 18,
   });
   const nyCount = nyPts.length / 3;
   const nyStart = new Float32Array(nyPts.length);
