@@ -46,6 +46,7 @@ const btnReplaySky = document.getElementById('btn-replay-sky');
 const btnSummonBirds = document.getElementById('btn-summon-birds');
 const btnEditLetters = document.getElementById('btn-edit-letters');
 const contextHint = document.getElementById('context-hint');
+const guideToast = document.getElementById('guide-toast');
 const moveHint = document.getElementById('move-hint');
 const joystickZone = document.getElementById('joystick-zone');
 const joystickBase = document.getElementById('joystick-base');
@@ -173,6 +174,30 @@ function showContextHint(text) {
   contextHint.classList.remove('hidden');
 }
 
+// Gentle guide notifications: only if the visitor notices nothing for a while
+let letterboxOpened = false;
+let hummingbirdOpened = false;
+let guideTimersStarted = false;
+function showGuideToast(text, ms = 3500) {
+  guideToast.textContent = text;
+  guideToast.classList.remove('hidden');
+  requestAnimationFrame(() => guideToast.classList.add('show'));
+  setTimeout(() => {
+    guideToast.classList.remove('show');
+    setTimeout(() => guideToast.classList.add('hidden'), 750);
+  }, ms);
+}
+function startGuideTimers() {
+  if (guideTimersStarted) return;
+  guideTimersStarted = true;
+  setTimeout(() => {
+    if (!letterboxOpened && !isLetterModalOpen()) showGuideToast('Check the mailbox ✉', 4000);
+  }, 40000);
+  setTimeout(() => {
+    if (!hummingbirdOpened && !isLetterModalOpen()) showGuideToast('Watch your back in the sky 🕊', 3000);
+  }, 90000);
+}
+
 function isLetterModalOpen() {
   return !letterModal.classList.contains('hidden');
 }
@@ -197,6 +222,7 @@ function renderActiveLetter() {
 }
 
 function openLetterboxModal() {
+  letterboxOpened = true;
   activeLetterSource = 'letterbox';
   letterbox.setOpen(true);
   renderActiveLetter();
@@ -206,6 +232,7 @@ function openLetterboxModal() {
 }
 
 function openHummingbirdModal(idx) {
+  hummingbirdOpened = true;
   activeLetterSource = 'hummingbird';
   activeBirdIndex = idx;
   renderActiveLetter();
@@ -233,6 +260,7 @@ function showHudAfterIntro() {
   if (isMobile) {
     joystickZone.classList.remove('hidden');
   }
+  startGuideTimers();
   clearTimeout(hintTimeout);
   hintTimeout = setTimeout(() => {
     moveHint.classList.add('hidden');

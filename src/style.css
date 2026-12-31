@@ -697,3 +697,30 @@ body {
     gap: 6px;
   }
 }
+
+/* Gentle guide notification (appears only if visitor notices nothing) */
+#guide-toast {
+  position: fixed;
+  top: max(76px, env(safe-area-inset-top) + 62px);
+  left: 50%;
+  transform: translate(-50%, -8px);
+  z-index: 16;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(24, 16, 30, 0.62);
+  border: 1px solid rgba(255, 205, 160, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+  color: #ffeedd;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.7s ease, transform 0.7s ease, visibility 0.7s ease;
+}
+#guide-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
