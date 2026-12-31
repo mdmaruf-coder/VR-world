@@ -16,7 +16,7 @@ Again,`,
   hummingbirds: [
     {
       badge: 'Hummingbird Note · 1',
-      title: 'I love you my beautiful wife. 😌',
+      title: 'I love you my beautiful and gorgeous wife. 😌',
       body: '',
       signoff: '',
     },
@@ -28,19 +28,19 @@ Again,`,
     },
     {
       badge: 'Hummingbird Note · 3',
-      title: 'Sorry love ❤️',
+      title: 'Sorry shupti ❤️',
       body: '',
       signoff: '',
     },
     {
       badge: 'Hummingbird Note · 4',
-      title: 'Happy new year dear..!😘',
+      title: 'Happy new year sweetheart ..!😘',
       body: '',
       signoff: '',
     },
     {
       badge: 'Hummingbird Note · 5',
-      title: 'Love you soooo much..!❤️',
+      title: 'Love you soooo much shona..!❤️',
       body: '',
       signoff: '',
     },
@@ -53,7 +53,7 @@ Again,`,
   ],
 };
 
-const STORAGE_KEY = 'tulip_garden_letters_v3';
+const STORAGE_KEY = 'tulip_garden_letters_v4';
 
 function decodeBase64Unicode(str) {
   const binary = atob(str);
