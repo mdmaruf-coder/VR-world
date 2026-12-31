@@ -47,7 +47,7 @@ export function createGraphicsFX(scene, renderer, camera, textures, isMobile, op
 
   if (sunsetLight) {
     sunsetLight.castShadow = true;
-    sunsetLight.shadow.mapSize.set(isMobile ? 1024 : 2048, isMobile ? 1024 : 2048);
+    sunsetLight.shadow.mapSize.set(2048, 2048);
     // Tight ortho frustum around tree + clearing + letterbox + spawn.
     const sc = sunsetLight.shadow.camera;
     sc.left = -19;
@@ -369,7 +369,7 @@ export function createGraphicsFX(scene, renderer, camera, textures, isMobile, op
       bumpScale: 0.04,
       flatShading: true,
     });
-    const rockCount = isMobile ? 26 : 40;
+    const rockCount = 40;
     const rocks = new THREE.InstancedMesh(rockGeo, rockMat, rockCount);
     const dummy = new THREE.Object3D();
     const col = new THREE.Color();
@@ -408,7 +408,7 @@ export function createGraphicsFX(scene, renderer, camera, textures, isMobile, op
     uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
   };
   {
-    const count = isMobile ? 200 : 420;
+    const count = 420;
     const pos = new Float32Array(count * 3);
     const seeds = new Float32Array(count * 2);
     for (let i = 0; i < count; i++) {
@@ -467,16 +467,16 @@ export function createGraphicsFX(scene, renderer, camera, textures, isMobile, op
   //    lantern, sun highlights, fireflies and specular glints
   //    bloom — no glow wash over the garden.
   // ---------------------------------------------------------------
-  const pixelRatio = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2.0);
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2.0);
   const composer = new EffectComposer(renderer);
   composer.setPixelRatio(pixelRatio);
   composer.setSize(window.innerWidth, window.innerHeight);
   composer.addPass(new RenderPass(scene, camera));
   const bloomResolution = new THREE.Vector2(
-    Math.max(2, Math.floor(window.innerWidth / (isMobile ? 2 : 1))),
-    Math.max(2, Math.floor(window.innerHeight / (isMobile ? 2 : 1)))
+    Math.max(2, window.innerWidth),
+    Math.max(2, window.innerHeight)
   );
-  const bloomPass = new UnrealBloomPass(bloomResolution, isMobile ? 0.34 : 0.42, 0.55, 0.85);
+  const bloomPass = new UnrealBloomPass(bloomResolution, 0.42, 0.55, 0.85);
   composer.addPass(bloomPass);
   composer.addPass(new OutputPass());
   // Slight exposure compensation: the composer chain now applies ACES +
@@ -492,7 +492,7 @@ export function createGraphicsFX(scene, renderer, camera, textures, isMobile, op
       for (const u of rayUniformsList) u.uTime.value = elapsed;
     },
     resize(w, h) {
-      composer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2.0));
+      composer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.0));
       composer.setSize(w, h);
       pollenUniforms.uPixelRatio.value = Math.min(window.devicePixelRatio || 1, 2);
     },

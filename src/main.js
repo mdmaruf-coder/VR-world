@@ -85,10 +85,10 @@ let hintTimeout = null;
 
 // Renderer setup
 const renderer = new THREE.WebGLRenderer({
-  antialias: !isMobile || window.devicePixelRatio < 2,
+  antialias: true,
   powerPreference: 'high-performance',
 });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.75 : 2.0));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.0));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
