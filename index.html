@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1e1b2e" />
+    <meta
+      name="description"
+      content="An endless twilight tulip garden created with love — with a sky full of shooting stars, a giant ancient tree, butterflies, hummingbirds, and letters for New Year 2027."
+    />
+    <title>For You — Endless Tulip Garden · 2027</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23231932'/%3E%3Cpath d='M32 54V34' stroke='%23558b4e' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 46c-8-2-12-8-12-14 6 0 11 4 12 10z' fill='%234c8047'/%3E%3Cpath d='M20 26c0-8 6-14 12-16 6 2 12 8 12 16 0 8-5 13-12 13s-12-5-12-13z' fill='%23ea7594'/%3E%3Cpath d='M25 26c0-6 3-11 7-14 4 3 7 8 7 14 0 7-3 12-7 12s-7-5-7-12z' fill='%23ffb6c4'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Hind+Siliguri:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <h1 class="sr-only">Endless Tulip Garden — Happy New Year 2027</h1>
+
+    <!-- 3D WebGL Canvas Mount -->
+    <div id="scene-container" aria-label="Interactive 3D Tulip Garden"></div>
+
+    <!-- Loading Curtain -->
+    <div id="loading-overlay" role="status" aria-live="polite">
+      <div class="loader-content">
+        <div class="tulip-loader" aria-hidden="true">
+          <span class="petal p1"></span>
+          <span class="petal p2"></span>
+          <span class="petal p3"></span>
+        </div>
+        <p class="loader-title">Preparing your garden…</p>
+        <p class="loader-subtitle">একটি ছোট্ট পৃথিবী, শুধু তোমার জন্য</p>
+      </div>
+    </div>
+
+    <!-- Gentle Intro Skip / Status Pill (only during intro) -->
+    <div id="intro-controls" class="hidden">
+      <button id="btn-skip-intro" class="glass-pill" type="button" aria-label="Skip sky intro">
+        Enter Garden
+      </button>
+    </div>
+
+    <!-- Minimal Top-Right Micro Toolbar -->
+    <nav id="hud-toolbar" class="hidden" aria-label="World controls">
+      <button id="btn-sound" class="icon-btn" type="button" title="Toggle ambient sound" aria-label="Toggle sound">
+        <svg id="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <svg id="icon-sound-on" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+
+      <button id="btn-replay-sky" class="icon-btn" type="button" title="Replay Sky Wish" aria-label="Replay sky intro">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2z"></path>
+          <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"></path>
+        </svg>
+      </button>
+
+      <button id="btn-summon-birds" class="icon-btn" type="button" title="Call hummingbirds with letters" aria-label="Call hummingbirds">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+          <path d="M22 7l-10 7L2 7"></path>
+        </svg>
+      </button>
+
+      <button id="btn-edit-letters" class="icon-btn" type="button" title="Write or edit letters" aria-label="Edit letters">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Subtle Contextual Interaction Hint -->
+    <div id="context-hint" class="hidden" aria-live="polite"></div>
+
+    <!-- Subtle Movement Guide (fades out after first move) -->
+    <div id="move-hint" class="hidden">
+      <span class="hint-desktop">WASD / Arrows to walk · Drag to look · Click letterbox or hummingbird letters</span>
+      <span class="hint-mobile">Joystick to walk · Swipe to look · Tap letters to open</span>
+    </div>
+
+    <!-- Mobile Virtual Joystick -->
+    <div id="joystick-zone" class="hidden" aria-hidden="true">
+      <div id="joystick-base">
+        <div id="joystick-knob"></div>
+      </div>
+    </div>
+
+    <!-- Vintage Parchment Letter Reading Modal -->
+    <div id="letter-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+      <div class="parchment-card">
+        <div class="parchment-grain" aria-hidden="true"></div>
+        <div class="wax-seal" aria-hidden="true">
+          <span>♥</span>
+        </div>
+
+        <button id="btn-close-letter" class="parchment-close" type="button" aria-label="Close letter">
+          ✕
+        </button>
+
+        <div class="parchment-inner">
+          <p id="letter-badge" class="letter-badge"></p>
+          <h2 id="letter-title" class="letter-title"></h2>
+          <div class="letter-divider" aria-hidden="true">✦</div>
+          <div id="letter-body" class="letter-body"></div>
+          <p id="letter-signoff" class="letter-signoff"></p>
+        </div>
+
+        <div class="letter-footer">
+          <div id="letter-nav" class="letter-nav hidden">
+            <button id="btn-prev-letter" class="parchment-nav-btn" type="button">← Previous</button>
+            <span id="letter-counter" class="letter-counter">1 / 6</span>
+            <button id="btn-next-letter" class="parchment-nav-btn" type="button">Next →</button>
+          </div>
+          <button id="btn-done-letter" class="parchment-done-btn" type="button">
+            Close Letter
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Customize Letters Modal (so the user can write his own letters anytime) -->
+    <div id="editor-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+      <div class="editor-card">
+        <div class="editor-header">
+          <div>
+            <h2 id="editor-title" class="editor-title">Personalize Your Letters</h2>
+            <p class="editor-subtitle">নিজের মনের মতো চিঠি লিখে সেভ করুন বা শেয়ার লিংক কপি করুন</p>
+          </div>
+          <button id="btn-close-editor" class="editor-close" type="button" aria-label="Close editor">✕</button>
+        </div>
+
+        <div class="editor-tabs" role="tablist">
+          <button class="editor-tab active" data-target="letterbox" type="button" role="tab">Old Letterbox</button>
+          <button class="editor-tab" data-target="0" type="button" role="tab">Bird 1</button>
+          <button class="editor-tab" data-target="1" type="button" role="tab">Bird 2</button>
+          <button class="editor-tab" data-target="2" type="button" role="tab">Bird 3</button>
+          <button class="editor-tab" data-target="3" type="button" role="tab">Bird 4</button>
+          <button class="editor-tab" data-target="4" type="button" role="tab">Bird 5</button>
+          <button class="editor-tab" data-target="5" type="button" role="tab">Bird 6</button>
+        </div>
+
+        <div class="editor-form">
+          <label for="edit-letter-title">Heading</label>
+          <input id="edit-letter-title" type="text" placeholder="My Dearest…" />
+
+          <label for="edit-letter-body">Message</label>
+          <textarea id="edit-letter-body" rows="7" placeholder="Write your heartfelt note here…"></textarea>
+
+          <label for="edit-letter-signoff">Signature</label>
+          <input id="edit-letter-signoff" type="text" placeholder="Forever yours…" />
+        </div>
+
+        <div class="editor-actions">
+          <button id="btn-copy-share" class="editor-secondary-btn" type="button">Copy Link with Letters</button>
+          <button id="btn-save-letter" class="editor-primary-btn" type="button">Save Changes</button>
+        </div>
+        <p id="editor-toast" class="editor-toast hidden" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
