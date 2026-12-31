@@ -17,7 +17,7 @@ function sampleTextPoints(lines, { width = 1024, height = 384, fontSizes = [110]
   lines.forEach((line, idx) => {
     const fSize = fontSizes[idx] || fontSizes[fontSizes.length - 1];
     ctx.font = `600 ${fSize}px "Cormorant Garamond", Georgia, serif`;
-    const y = total === 1 ? height / 2 : height * (idx === 0 ? 0.34 : 0.72);
+    const y = height * (total === 1 ? 0.5 : total === 3 ? [0.2, 0.47, 0.79][idx] : idx === 0 ? 0.34 : 0.72);
     ctx.fillText(line, width / 2, y);
   });
 
@@ -51,7 +51,7 @@ function createTextHaloTexture(lines, { width = 1024, height = 384, fontSizes = 
   lines.forEach((line, idx) => {
     const fSize = fontSizes[idx] || fontSizes[fontSizes.length - 1];
     ctx.font = `600 ${fSize}px "Cormorant Garamond", Georgia, serif`;
-    const y = total === 1 ? height / 2 : height * (idx === 0 ? 0.34 : 0.72);
+    const y = height * (total === 1 ? 0.5 : total === 3 ? [0.2, 0.47, 0.79][idx] : idx === 0 ? 0.34 : 0.72);
 
     // Wide luminous halo
     ctx.shadowColor = glow;
@@ -146,9 +146,9 @@ export function createSkyAndIntro(scene, glowTexture, isMobile) {
         nightCol += vec3(0.07, 0.05, 0.14) * neb * smoothstep(0.05, 0.45, h) * (1.0 - sunsetSide);
 
         // Dreamy golden-coral sunset gradient (-Z side, matching IMG_2108)
-        vec3 sunHorizon = vec3(0.62, 0.22, 0.14);
-        vec3 sunRose    = vec3(0.44, 0.18, 0.30);
-        vec3 sunMauve   = vec3(0.20, 0.13, 0.32);
+        vec3 sunHorizon = vec3(0.45, 0.15, 0.11);
+        vec3 sunRose    = vec3(0.30, 0.12, 0.24);
+        vec3 sunMauve   = vec3(0.13, 0.09, 0.24);
         vec3 sunZenith  = vec3(0.07, 0.08, 0.20);
         vec3 sunsetCol = mix(sunHorizon, sunRose, smoothstep(0.0, 0.18, h));
         sunsetCol = mix(sunsetCol, sunMauve, smoothstep(0.14, 0.48, h));
@@ -376,10 +376,10 @@ export function createSkyAndIntro(scene, glowTexture, isMobile) {
   nyGroup.lookAt(0, 2.2, 0);
   group.add(nyGroup);
 
-  const nyHaloTex = createTextHaloTexture(['HAPPY NEW YEAR', 'SHUPTI', '2027'], {
+  const nyHaloTex = createTextHaloTexture(['HAPPY NEW YEAR', '2027', 'SHUPTI'], {
     width: 1024,
     height: 560,
-    fontSizes: [88, 205, 150],
+    fontSizes: [88, 135, 215],
     color: '#fff8e8',
     glow: '#a7c6ff',
   });
@@ -394,10 +394,10 @@ export function createSkyAndIntro(scene, glowTexture, isMobile) {
   const nyHaloMesh = new THREE.Mesh(new THREE.PlaneGeometry(33, 18), nyHaloMat);
   nyGroup.add(nyHaloMesh);
 
-  const nyPts = sampleTextPoints(['HAPPY NEW YEAR', 'SHUPTI', '2027'], {
+  const nyPts = sampleTextPoints(['HAPPY NEW YEAR', '2027', 'SHUPTI'], {
     width: 1024,
     height: 560,
-    fontSizes: [88, 205, 150],
+    fontSizes: [88, 135, 215],
     step: isMobile ? 6 : 4,
     scaleX: 33,
     scaleY: 18,

@@ -127,7 +127,7 @@ export function createGraphicsFX(scene, renderer, camera, textures, isMobile, op
   //    (trunk bark, letterbox metal, fruit, pond rocks).
   // ---------------------------------------------------------------
   RectAreaLightUniformsLib.init();
-  const softbox = new THREE.RectAreaLight('#e87a4a', 0.9, 26, 15);
+  const softbox = new THREE.RectAreaLight('#d96a3e', 0.55, 26, 15);
   softbox.position.copy(SUN_DIR).multiplyScalar(34);
   softbox.position.y = 13;
   softbox.lookAt(0, 2, 4);
@@ -141,14 +141,7 @@ export function createGraphicsFX(scene, renderer, camera, textures, isMobile, op
   const rayUniformsList = [];
   {
     const lightTravel = SUN_DIR.clone().negate().normalize(); // sun -> garden
-    const shaftSpecs = [
-      { x: -3.4, y: 8.6, z: -2.6, w: 1.7, len: 17, o: 0.085 },
-      { x: -1.2, y: 9.4, z: -3.4, w: 1.1, len: 18, o: 0.07 },
-      { x: 1.4, y: 9.0, z: -2.8, w: 1.45, len: 17, o: 0.08 },
-      { x: 3.6, y: 8.2, z: -2.0, w: 0.95, len: 15, o: 0.06 },
-      { x: -5.4, y: 7.6, z: -1.4, w: 1.25, len: 15, o: 0.055 },
-      { x: 5.6, y: 7.8, z: -1.6, w: 1.15, len: 15, o: 0.05 },
-    ];
+    const shaftSpecs = [];
     const up = new THREE.Vector3(0, 1, 0);
     const quat = new THREE.Quaternion().setFromUnitVectors(up, lightTravel.clone().negate());
 
@@ -483,7 +476,7 @@ export function createGraphicsFX(scene, renderer, camera, textures, isMobile, op
   composer.addPass(new OutputPass());
   // Slight exposure compensation: the composer chain now applies ACES +
   // sRGB once at OutputPass (custom shaders previously bypassed it).
-  renderer.toneMappingExposure = 0.84;
+  renderer.toneMappingExposure = 0.74;
 
   return {
     composer,
