@@ -17,7 +17,7 @@ export function createUnifiedControls({
   const playerPos = new THREE.Vector3(4.8, getTerrainHeight(4.8, 10.6), 10.6);
   let yaw = 0.36; // Faces giant tree & golden sunset after intro
   let pitch = 0.11;
-  const eyeHeight = 1.68;
+  const eyeHeight = 2.05;
 
   // Touch / Mouse look drag state
   let dragging = false;

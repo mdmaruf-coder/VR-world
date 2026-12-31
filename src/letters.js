@@ -16,33 +16,33 @@ Again,`,
   hummingbirds: [
     {
       badge: 'Hummingbird Note · 1',
-      title: 'I’m Sorry',
-      body: 'যেকোনো ভুল বা কষ্টের জন্য আমি সত্যিই আন্তরিকভাবে দুঃখিত। তোমার হাসিটা আমার কাছে সবথেকে মূল্যবান।',
-      signoff: '— With all my heart',
+      title: 'I love you my beautiful wife. 😌',
+      body: '',
+      signoff: '',
     },
     {
       badge: 'Hummingbird Note · 2',
-      title: 'My Safe Place',
-      body: 'No matter how far we walk in this world, standing beneath this quiet tree with you will always feel like home.',
-      signoff: '— Always yours',
+      title: 'Will you marry me ?❤️',
+      body: '',
+      signoff: '',
     },
     {
       badge: 'Hummingbird Note · 3',
-      title: 'Thank You',
-      body: 'আমার প্রতিটি দিনকে এই টিউলিপ বাগানের মতো রঙিন করে তোলার জন্য তোমাকে অনেক অনেক ধন্যবাদ।',
-      signoff: '— Forever grateful',
+      title: 'Sorry love ❤️',
+      body: '',
+      signoff: '',
     },
     {
       badge: 'Hummingbird Note · 4',
-      title: 'My Promise',
-      body: 'In 2027 and every year after, I promise more patience, softer words, longer hugs, and endless care for your heart.',
-      signoff: '— I promise',
+      title: 'Happy new year dear..!😘',
+      body: '',
+      signoff: '',
     },
     {
       badge: 'Hummingbird Note · 5',
-      title: 'Just Like Butterflies',
-      body: 'এই প্রজাপতিগুলোর মতোই আমার সব ভালোলাগা আর স্বপ্ন সারাক্ষণ শুধু তোমার চারপাশেই ঘোরে।',
-      signoff: '— Yours truly',
+      title: 'Love you soooo much..!❤️',
+      body: '',
+      signoff: '',
     },
     {
       badge: 'Hummingbird Note · 6',
@@ -53,7 +53,7 @@ Again,`,
   ],
 };
 
-const STORAGE_KEY = 'tulip_garden_letters_v2';
+const STORAGE_KEY = 'tulip_garden_letters_v3';
 
 function decodeBase64Unicode(str) {
   const binary = atob(str);
