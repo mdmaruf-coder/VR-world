@@ -371,7 +371,7 @@ export function createSkyAndIntro(scene, glowTexture, isMobile) {
 
   // 4. Night Sky "HAPPY NEW YEAR 2027" Formed by Shooting Stars!
   const nyGroup = new THREE.Group();
-  const nyAnchor = new THREE.Vector3(6, 28, 46);
+  const nyAnchor = new THREE.Vector3(0, 30, 60);
   nyGroup.position.copy(nyAnchor);
   nyGroup.lookAt(0, 2.2, 0);
   group.add(nyGroup);
@@ -391,7 +391,7 @@ export function createSkyAndIntro(scene, glowTexture, isMobile) {
     blending: THREE.AdditiveBlending,
     side: THREE.DoubleSide,
   });
-  const nyHaloMesh = new THREE.Mesh(new THREE.PlaneGeometry(38, 15.6), nyHaloMat);
+  const nyHaloMesh = new THREE.Mesh(new THREE.PlaneGeometry(29, 11.9), nyHaloMat);
   nyGroup.add(nyHaloMesh);
 
   const nyPts = sampleTextPoints(['HAPPY NEW YEAR', '2027'], {
@@ -399,8 +399,8 @@ export function createSkyAndIntro(scene, glowTexture, isMobile) {
     height: 420,
     fontSizes: [96, 178],
     step: isMobile ? 6 : 4,
-    scaleX: 38,
-    scaleY: 15.6,
+    scaleX: 29,
+    scaleY: 11.9,
   });
   const nyCount = nyPts.length / 3;
   const nyStart = new Float32Array(nyPts.length);
@@ -726,12 +726,12 @@ export function createSkyAndIntro(scene, glowTexture, isMobile) {
         let yaw;
         let pitch;
         if (introTime < 11.3) {
-          yaw = THREE.MathUtils.lerp(-0.54, Math.PI - 0.12, panT);
-          pitch = THREE.MathUtils.lerp(0.45, 0.54, panT);
+          yaw = THREE.MathUtils.lerp(-0.54, Math.PI, panT);
+          pitch = THREE.MathUtils.lerp(0.45, 0.46, panT);
         } else {
           // Sweep smoothly back around to frame the giant tree & vintage letterbox (+sunset backdrop behind the tree!)
-          yaw = THREE.MathUtils.lerp(Math.PI - 0.12, Math.PI * 2 + 0.36, settleT);
-          pitch = THREE.MathUtils.lerp(0.54, 0.11, settleT);
+          yaw = THREE.MathUtils.lerp(Math.PI, Math.PI * 2 + 0.36, settleT);
+          pitch = THREE.MathUtils.lerp(0.46, 0.11, settleT);
         }
 
         camState.yaw = yaw;
