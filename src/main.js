@@ -110,10 +110,10 @@ const initialAspect = window.innerWidth / window.innerHeight;
 const camera = new THREE.PerspectiveCamera(computeFov(initialAspect), initialAspect, 0.12, 1200);
 
 // Balanced Sunset-vs-Twilight Lighting
-const hemiLight = new THREE.HemisphereLight('#d9a8c4', '#2c4222', 0.88);
+const hemiLight = new THREE.HemisphereLight('#b98aa8', '#24381e', 0.62);
 scene.add(hemiLight);
 
-const sunsetLight = new THREE.DirectionalLight('#ffae7a', 1.85);
+const sunsetLight = new THREE.DirectionalLight('#ff8f52', 1.25);
 sunsetLight.position.copy(SUN_DIR).multiplyScalar(80);
 scene.add(sunsetLight);
 

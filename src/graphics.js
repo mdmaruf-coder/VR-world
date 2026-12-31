@@ -125,7 +125,7 @@ export function createGraphicsFX(scene, renderer, camera, textures, isMobile, op
   //    (trunk bark, letterbox metal, fruit, pond rocks).
   // ---------------------------------------------------------------
   RectAreaLightUniformsLib.init();
-  const softbox = new THREE.RectAreaLight('#ffb27a', 2.1, 26, 15);
+  const softbox = new THREE.RectAreaLight('#ff9a5c', 1.35, 26, 15);
   softbox.position.copy(SUN_DIR).multiplyScalar(34);
   softbox.position.y = 13;
   softbox.lookAt(0, 2, 4);
@@ -408,7 +408,7 @@ export function createGraphicsFX(scene, renderer, camera, textures, isMobile, op
     uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
   };
   {
-    const count = 420;
+    const count = 900;
     const pos = new Float32Array(count * 3);
     const seeds = new Float32Array(count * 2);
     for (let i = 0; i < count; i++) {
@@ -417,7 +417,7 @@ export function createGraphicsFX(scene, renderer, camera, textures, isMobile, op
       const x = Math.cos(a) * r;
       const z = Math.sin(a) * r + 2.0;
       pos[i * 3] = x;
-      pos[i * 3 + 1] = getTerrainHeight(x, z) + 0.35 + hash2(i, 41) * 3.4;
+      pos[i * 3 + 1] = getTerrainHeight(x, z) + 0.3 + hash2(i, 41) * 2.3;
       pos[i * 3 + 2] = z;
       seeds[i * 2] = hash2(i, 43) * Math.PI * 2;
       seeds[i * 2 + 1] = 0.5 + hash2(i, 47);
@@ -442,7 +442,7 @@ export function createGraphicsFX(scene, renderer, camera, textures, isMobile, op
           p.z += cos(uTime * 0.18 * aSeed.y + aSeed.x * 1.3) * 0.9;
           vTwinkle = 0.35 + 0.65 * pow(0.5 + 0.5 * sin(uTime * (0.9 + aSeed.y) + aSeed.x * 6.0), 2.0);
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
-          gl_PointSize = (7.0 + vTwinkle * 7.0) * uPixelRatio / max(1.0, -mv.z) * 3.2;
+          gl_PointSize = (9.0 + vTwinkle * 10.0) * uPixelRatio / max(1.0, -mv.z) * 3.6;
           gl_Position = projectionMatrix * mv;
         }
       `,
@@ -451,7 +451,7 @@ export function createGraphicsFX(scene, renderer, camera, textures, isMobile, op
         varying float vTwinkle;
         void main() {
           vec4 tex = texture2D(uSprite, gl_PointCoord);
-          gl_FragColor = vec4(vec3(1.0, 0.85, 0.55), tex.a * vTwinkle * 0.5);
+          gl_FragColor = vec4(vec3(1.0, 0.88, 0.45), tex.a * vTwinkle * 0.9);
         }
       `,
     });
@@ -476,12 +476,12 @@ export function createGraphicsFX(scene, renderer, camera, textures, isMobile, op
     Math.max(2, window.innerWidth),
     Math.max(2, window.innerHeight)
   );
-  const bloomPass = new UnrealBloomPass(bloomResolution, 0.42, 0.55, 0.85);
+  const bloomPass = new UnrealBloomPass(bloomResolution, 0.22, 0.45, 0.92);
   composer.addPass(bloomPass);
   composer.addPass(new OutputPass());
   // Slight exposure compensation: the composer chain now applies ACES +
   // sRGB once at OutputPass (custom shaders previously bypassed it).
-  renderer.toneMappingExposure = 1.02;
+  renderer.toneMappingExposure = 0.92;
 
   return {
     composer,

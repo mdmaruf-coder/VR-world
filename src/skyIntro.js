@@ -146,9 +146,9 @@ export function createSkyAndIntro(scene, glowTexture, isMobile) {
         nightCol += vec3(0.07, 0.05, 0.14) * neb * smoothstep(0.05, 0.45, h) * (1.0 - sunsetSide);
 
         // Dreamy golden-coral sunset gradient (-Z side, matching IMG_2108)
-        vec3 sunHorizon = vec3(0.99, 0.56, 0.29);
-        vec3 sunRose    = vec3(0.91, 0.42, 0.50);
-        vec3 sunMauve   = vec3(0.42, 0.27, 0.48);
+        vec3 sunHorizon = vec3(0.82, 0.38, 0.18);
+        vec3 sunRose    = vec3(0.66, 0.28, 0.38);
+        vec3 sunMauve   = vec3(0.30, 0.19, 0.40);
         vec3 sunZenith  = vec3(0.13, 0.14, 0.30);
         vec3 sunsetCol = mix(sunHorizon, sunRose, smoothstep(0.0, 0.18, h));
         sunsetCol = mix(sunsetCol, sunMauve, smoothstep(0.14, 0.48, h));
@@ -160,9 +160,9 @@ export function createSkyAndIntro(scene, glowTexture, isMobile) {
         float sunGlowWide = pow(max(0.0, sunDot), 7.0) * (1.0 - smoothstep(0.0, 0.52, h));
         float sunGlowTight = pow(max(0.0, sunDot), 48.0);
         float sunDisk = smoothstep(0.9982, 0.9994, sunDot);
-        col += vec3(1.0, 0.58, 0.28) * sunGlowWide * 0.45;
-        col += vec3(1.0, 0.84, 0.55) * sunGlowTight * 0.65;
-        col += vec3(1.0, 0.96, 0.86) * sunDisk * 1.4;
+        col += vec3(1.0, 0.50, 0.22) * sunGlowWide * 0.16;
+        col += vec3(1.0, 0.72, 0.40) * sunGlowTight * 0.26;
+        col += vec3(1.0, 0.82, 0.58) * sunDisk * 0.7;
 
         // Soft backlit sunset wisps / clouds (only above horizon)
         if (d.y > 0.02) {
@@ -176,7 +176,7 @@ export function createSkyAndIntro(scene, glowTexture, isMobile) {
         }
 
         // Subtle atmospheric horizon veil matching scene fog
-        vec3 fogBlend = mix(vec3(0.14, 0.12, 0.25), vec3(0.76, 0.44, 0.44), sunsetSide * 0.85);
+        vec3 fogBlend = mix(vec3(0.14, 0.12, 0.25), vec3(0.52, 0.28, 0.30), sunsetSide * 0.85);
         col = mix(fogBlend, col, smoothstep(-0.02, 0.13, d.y));
 
         gl_FragColor = vec4(col, 1.0);
