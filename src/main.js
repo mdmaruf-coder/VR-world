@@ -192,10 +192,10 @@ function startGuideTimers() {
   guideTimersStarted = true;
   setTimeout(() => {
     if (!letterboxOpened && !isLetterModalOpen()) showGuideToast('Check the mailbox ✉', 4000);
-  }, 40000);
+  }, 20000);
   setTimeout(() => {
     if (!hummingbirdOpened && !isLetterModalOpen()) showGuideToast('Watch your back in the sky 🕊', 3000);
-  }, 90000);
+  }, 40000);
 }
 
 function isLetterModalOpen() {
