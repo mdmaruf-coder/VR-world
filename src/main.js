@@ -26,6 +26,7 @@ import { createButterflies } from './butterflies.js';
 import { createAmbientAudio } from './audio.js';
 import { createUnifiedControls } from './controls.js';
 import { loadLetters, saveLetters, buildShareUrl } from './letters.js';
+import { createGraphicsFX } from './graphics.js';
 
 // Detect touch / mobile devices for adaptive WebGL density & joystick UI
 const isMobile =
@@ -153,6 +154,14 @@ const treeSystem = createGiantTreeAndClearing(scene, textures, isMobile);
 const letterbox = createVintageLetterbox(scene, textures);
 const hummingbirds = createHummingbirds(scene, textures);
 const butterflies = createButterflies(scene, textures, isMobile);
+
+// Graphics upgrade: bloom/colour grading, shadows, softbox key light,
+// volumetric shafts, reflective pond, pollen particles.
+const graphicsFX = createGraphicsFX(scene, renderer, camera, textures, isMobile, {
+  sunsetLight,
+  treeSystem,
+  letterbox,
+});
 
 // UI helpers
 function showContextHint(text) {
@@ -394,6 +403,7 @@ window.addEventListener('resize', () => {
   camera.aspect = aspect;
   camera.updateProjectionMatrix();
   renderer.setSize(w, h);
+  graphicsFX.resize(w, h);
 });
 
 // Keyboard Escape closes open modals cleanly
@@ -443,7 +453,8 @@ function animate(nowMs = performance.now()) {
     audio,
   });
 
-  renderer.render(scene, camera);
+  graphicsFX.update(dt, elapsed);
+  graphicsFX.render();
 
   // Gracefully lift the loading curtain after first crisp frame renders
   if (!firstFrameDrawn) {
