@@ -4,15 +4,14 @@
 const DEFAULT_CONTENT = {
   letterbox: {
     badge: 'From the Old Letterbox',
-    title: 'My Dearest Wife,',
-    body: `[এখানে আপনি আপনার স্ত্রীর জন্য নিজের মনের কথা লিখে দিতে পারবেন।]
-
-If I could plant a tulip for every smile you brought into my life, it would look just like this endless garden — stretching past every horizon, blooming softly in every color, never ending.
-
-I am truly sorry for every moment I made your heart feel heavy. Walking into 2027, my only wish is to hold your hand gently, listen more deeply, and love you better than yesterday.
-
-Happy New Year 2027, my love.`,
-    signoff: 'Always & forever yours,\n[Your Name]',
+    title: 'লক্ষ্মী আমার,',
+    body: `Happy new year dear ❤️
+আরো একটা নতুন বছরে আমরা একসাথে। দোয়া করি যেন তোমার সব মনের ইচ্ছা পূরণ হয়। এই বছর তোমাকে অনেক জ্বালাইছি। In sha Allah আগামী বছরও জ্বালাবো। Hehe. না জেনে অনেক কষ্ট দিয়ে ফেলছি তোমাকে। সেগুলোর জন্য অনেক অনেক sorry. ইচ্ছা করে করি নি এমন।
+Ummahh
+I love youu sooo much shupti ❤️
+আমার প্রিয়তমা স্ত্রী 😌❤️
+Again,`,
+    signoff: 'Happy new year sweetheart 😘',
   },
   hummingbirds: [
     {
@@ -54,7 +53,7 @@ Happy New Year 2027, my love.`,
   ],
 };
 
-const STORAGE_KEY = 'tulip_garden_letters_v1';
+const STORAGE_KEY = 'tulip_garden_letters_v2';
 
 function decodeBase64Unicode(str) {
   const binary = atob(str);
